@@ -1,0 +1,19 @@
+---
+const faqs = [
+  ['What services does Combla Tech Solutions offer?', 'Brand design, web design, development, e-commerce, and digital marketing coordinated by a single team.'],
+  ['Do you work with Spanish-speaking companies?', 'Yes. We can deliver communications and projects in both English and Spanish.'],
+  ['How long does it take to see results?', 'It depends on the scope. During the consultation, we define goals, deliverables, and a realistic timeline.'],
+  ['Do you have experience in my industry?', 'We assess every project before starting and share experience or references relevant to your industry.'],
+];
+---
+<section class="section section-stack" id="faq" aria-labelledby="faq-title">
+  <div class="section-heading" data-reveal><p class="eyebrow">FAQ</p><h2 id="faq-title">Quick answers about our<br /><span class="accent">work in the United States</span></h2></div>
+  <div class="faq-layout">
+    <div class="photo-frame meeting-photo" data-reveal><img src="/assets/faq-workshop.png" alt="A diverse creative team collaborating around a table" width="443" height="304" loading="lazy" decoding="async" /></div>
+    <div class="faq-list" data-reveal>
+      {faqs.map(([question, answer], index) => (
+        <details open={index === 0}><summary>{question}<span>+</span></summary><p>{answer}</p></details>
+      ))}
+    </div>
+  </div>
+</section>

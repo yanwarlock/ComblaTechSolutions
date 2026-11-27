@@ -1,0 +1,22 @@
+{
+  "name": "combla-tech-solutions",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/check": "latest",
+    "@fontsource-variable/jost": "^5.3.0",
+    "@tailwindcss/vite": "latest",
+    "astro": "latest",
+    "gsap": "latest",
+    "lenis": "latest",
+    "tailwindcss": "latest",
+    "typescript": "latest"
+  }
+}

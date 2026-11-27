@@ -1,0 +1,16 @@
+---
+const benefits = [
+  ['01', 'Save time', 'One weekly meeting and one dedicated point of contact.'],
+  ['02', 'A consistent brand', 'The same message and quality across every channel.'],
+  ['03', 'Faster results', 'The entire team works together from day one.'],
+  ['04', 'Focused on the U.S. market', 'We connect with Spanish- and English-speaking audiences.'],
+];
+---
+<section class="benefits" id="benefits">
+  <div class="section benefits-layout">
+    <div class="benefits-intro" data-reveal><h2>Why<br />choose us?</h2><p>One team, one strategy, one clear objective: growing your business.</p><a class="button" href="#contact">Request a free consultation</a></div>
+    <div class="benefit-grid">
+      {benefits.map(([number, title, text]) => <article data-reveal><strong>{number}</strong><h3>{title}</h3><p>{text}</p></article>)}
+    </div>
+  </div>
+</section>

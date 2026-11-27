@@ -1,0 +1,22 @@
+<section class="section section-stack" id="testimonials" aria-labelledby="testimonials-title">
+  <div class="section-heading" data-reveal><p class="eyebrow">Testimonials</p><h2 id="testimonials-title">What <span class="accent">our clients say</span></h2></div>
+  <div class="testimonial-grid">
+    <blockquote data-testimonial data-reveal><span class="quote-mark">“</span><p>“The difference was clear from the first meeting. Combla understood what we needed and made the entire process feel simple.”</p><footer><span class="avatar">AR</span><span><strong>Ana Rodríguez</strong><small>Business owner · Miami, FL</small></span></footer></blockquote>
+    <blockquote class="featured-testimonial" data-testimonial data-reveal><span class="quote-mark">“</span><p>“Working with Combla Tech Solutions helped us stop coordinating several providers. Now we have one team that understands our business and our customers.”</p><footer><span class="avatar">CM</span><span><strong>Carlos Méndez</strong><small>Founder · South Florida</small></span></footer></blockquote>
+    <blockquote data-testimonial data-reveal><span class="quote-mark">“</span><p>“Our brand finally feels consistent. The website, content, and campaigns all speak with one clear voice.”</p><footer><span class="avatar">LP</span><span><strong>Laura Pérez</strong><small>Operations manager · Florida</small></span></footer></blockquote>
+  </div>
+  <div class="testimonial-controls" aria-label="Testimonial navigation"><button type="button" data-testimonial-previous aria-label="Previous testimonial">‹</button><button type="button" data-testimonial-next aria-label="Next testimonial">›</button></div>
+</section>
+
+<script>
+  const testimonials = Array.from(document.querySelectorAll<HTMLElement>('[data-testimonial]'));
+  let activeTestimonial = Math.max(0, testimonials.findIndex((item) => item.classList.contains('featured-testimonial')));
+
+  const showTestimonial = (index: number) => {
+    activeTestimonial = (index + testimonials.length) % testimonials.length;
+    testimonials.forEach((item, itemIndex) => item.classList.toggle('featured-testimonial', itemIndex === activeTestimonial));
+  };
+
+  document.querySelector('[data-testimonial-previous]')?.addEventListener('click', () => showTestimonial(activeTestimonial - 1));
+  document.querySelector('[data-testimonial-next]')?.addEventListener('click', () => showTestimonial(activeTestimonial + 1));
+</script>

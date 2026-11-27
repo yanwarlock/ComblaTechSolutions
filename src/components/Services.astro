@@ -1,0 +1,25 @@
+---
+const services = [
+  { icon: '⌕', title: 'SEO + Marketing', subtitle: 'Customers find you when they need you', text: 'We build your presence on Google and social media so your ideal audience discovers your business at the right moment.' },
+  { icon: '◉', title: 'Design + Development', subtitle: 'The best experience for every visitor', text: 'A clear, fast website that works on every device and transforms visits into inquiries, bookings, and sales.' },
+  { icon: '◇', title: 'Marketing + Design', subtitle: 'A professional brand that inspires trust', text: 'Your image and communication work as one, creating a memorable and consistent brand across every channel.' },
+];
+---
+<section class="section section-stack" id="services" aria-labelledby="services-title">
+  <div class="section-heading" data-reveal>
+    <p class="eyebrow">Our services</p>
+    <h2 id="services-title">Everything you need to<br /><span class="accent">succeed online.</span></h2>
+  </div>
+  <div class="service-grid">
+    {services.map((service) => (
+      <article class="service-card" data-reveal>
+        <span class="service-icon">{service.icon}</span>
+        <h3>{service.title}</h3>
+        <strong class="service-subtitle">{service.subtitle}</strong>
+        <p>{service.text}</p>
+      </article>
+    ))}
+  </div>
+  <a class="button" href="#contact">Request a meeting</a>
+</section>
+<div class="services-banner" data-reveal><img src="/assets/services-development.png" alt="Software development code displayed on a laptop" width="1440" height="361" loading="lazy" decoding="async" /></div>

@@ -1,0 +1,48 @@
+<header class="site-header" data-header>
+  <a class="brand" href="#home" aria-label="Combla Tech Solutions, home">
+    <img class="brand-logo brand-logo-light" src="/combla-logo.svg" alt="" width="171" height="45" aria-hidden="true" />
+    <img class="brand-logo brand-logo-dark" src="/combla-logo-dark.svg" alt="" width="171" height="45" aria-hidden="true" />
+  </a>
+  <nav class="desktop-nav" aria-label="Main navigation">
+    <a href="#services">Services</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#faq">FAQ</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">◐</button>
+    <a class="button button-sm" href="#contact">Let's get started</a>
+    <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" data-mobile-nav aria-label="Mobile navigation">
+    <a href="#services">Services</a><a href="#benefits">Benefits</a><a href="#faq">FAQ</a>
+    <a href="#testimonials">Testimonials</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const themeButton = document.querySelector<HTMLElement>('[data-theme-toggle]');
+  const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const mobileNav = document.querySelector<HTMLElement>('[data-mobile-nav]');
+
+  themeButton?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('combla-theme', next);
+  });
+
+  menuButton?.addEventListener('click', () => {
+    const open = menuButton.getAttribute('aria-expanded') !== 'true';
+    menuButton.setAttribute('aria-expanded', String(open));
+    mobileNav?.toggleAttribute('data-open', open);
+  });
+
+  mobileNav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+    menuButton?.setAttribute('aria-expanded', 'false');
+    mobileNav.removeAttribute('data-open');
+  }));
+</script>

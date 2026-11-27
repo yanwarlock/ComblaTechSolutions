@@ -1,0 +1,21 @@
+<section class="contact" id="contact">
+  <img class="contact-background-image" src="/assets/contact-background.png" alt="" width="1440" height="785" aria-hidden="true" loading="lazy" decoding="async" />
+  <div class="contact-copy" data-reveal><p class="eyebrow">Contact</p><h2>Stop coordinating.<br /><span class="accent">Start creating.</span></h2><p>Tell us about your project and, within 24 hours, you will have a complete team of experts ready to move your business forward in the United States.</p></div>
+  <form class="contact-form" data-reveal>
+    <div class="form-row"><label>Name *<input type="text" name="name" autocomplete="name" required /></label><label>Email *<input type="email" name="email" autocomplete="email" required /></label></div>
+    <label>Phone<input type="tel" name="phone" autocomplete="tel" placeholder="+1 (555) 000-0000" /></label>
+    <label>Message<textarea name="message" rows="4" placeholder="Tell us about your project" required></textarea></label>
+    <button class="button" type="submit">Send message</button>
+    <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.contact-form');
+  const status = document.querySelector<HTMLElement>('[data-form-status]');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (status) status.textContent = 'Thank you. Your message is ready to be connected to the delivery service.';
+  });
+</script>
